@@ -1,0 +1,456 @@
+/* Hero.module.css */
+
+.hero {
+  min-height: 100vh;
+  /* Use auto height on smaller screens to avoid cut-off content */
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Particles Background */
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--accent-primary);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: floatParticle 20s linear infinite;
+}
+
+.particle::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.4;
+  }
+  90% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-100px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Neural Network Background */
+.neuralNetwork {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.neuralSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.neuralPath {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: drawPath 10s linear infinite;
+}
+
+@keyframes drawPath {
+  0% {
+    stroke-dashoffset: 200;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -200;
+  }
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-3xl);
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.content {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.title {
+  font-size: var(--text-5xl);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: var(--spacing-lg);
+}
+
+.typingContainer {
+  display: inline-block;
+  min-width: 280px;
+}
+
+.cursor {
+  display: inline-block;
+  animation: blink 1s step-end infinite;
+  color: var(--accent-primary);
+  font-weight: 400;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.subtitle {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--spacing-xl);
+  max-width: 540px;
+}
+
+.cta {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.stats {
+  display: flex;
+  gap: var(--spacing-2xl);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.statValue {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.statLabel {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* Visual / Robot */
+.visual {
+  display: flex;
+  justify-content: center;
+  animation: fadeInUp 0.8s ease 0.2s forwards;
+  opacity: 0;
+}
+
+.robotContainer {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Orbiting Elements */
+.orbit {
+  position: absolute;
+  width: 140%;
+  height: 140%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbitItem {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  color: var(--accent-primary);
+  animation: orbit 12s linear infinite;
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.orbitItem:nth-child(1) {
+  animation-duration: 10s;
+}
+
+.orbitItem:nth-child(2) {
+  animation-duration: 14s;
+  animation-direction: reverse;
+}
+
+.orbitItem:nth-child(3) {
+  animation-duration: 18s;
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateX(180px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(180px) rotate(-360deg);
+  }
+}
+
+.robot {
+  width: 100%;
+  max-width: 420px;
+  /* Crucial Fix: height auto ensures it scales down proportionally */
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  border-radius: 0 0 40% 40%;
+  filter: grayscale(20%) contrast(1.05);
+}
+
+.imageWrapper {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+}
+
+.imageWrapper::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    circle,
+    rgba(0, 212, 255, 0.15) 0%,
+    rgba(59, 130, 246, 0.08) 40%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  z-index: 1;
+  filter: blur(40px);
+}
+
+.visualGlow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+  z-index: 1;
+  opacity: 0.5;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* Scroll Indicator */
+.scrollIndicator {
+  position: absolute;
+  bottom: var(--spacing-xl);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  animation: fadeIn 1s ease 1s forwards;
+  opacity: 0;
+}
+
+.scrollLine {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--accent-primary), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { height: 40px; opacity: 1; }
+  50% { height: 60px; opacity: 0.5; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- MOBILE RESPONSIVENESS FIXES --- */
+
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .typingContainer {
+    min-width: 200px;
+  }
+
+  .subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta {
+    justify-content: center;
+  }
+
+  .stats {
+    justify-content: center;
+  }
+
+  .visual {
+    order: -1;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .robotContainer {
+    max-width: 350px;
+  }
+
+  .orbit {
+    width: 130%;
+    height: 130%;
+  }
+
+  /* Reduce orbit radius for tablet */
+  @keyframes orbit {
+    0% {
+      transform: rotate(0deg) translateX(140px) rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg) translateX(140px) rotate(-360deg);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: auto; /* Allow growth */
+    padding-top: 100px;
+    padding-bottom: 40px;
+  }
+
+  .title {
+    font-size: var(--text-4xl);
+  }
+
+  .typingContainer {
+    display: block;
+    min-width: unset;
+  }
+
+  .stats {
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+  }
+
+  .cta {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .cta a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Mobile Visual Adjustments */
+  .visual {
+    overflow: visible; /* Prevents orbit cutting */
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .robotContainer {
+    max-width: 280px; /* Smaller robot on phone */
+    width: 80%;
+  }
+  
+  .robot {
+    max-height: 350px; /* Prevent it from taking whole screen */
+  }
+
+  .orbitItem {
+    width: 36px;
+    height: 36px;
+  }
+
+  .orbitItem svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Tighter orbit for mobile to prevent horizontal overflow */
+  @keyframes orbit {
+    0% {
+      transform: rotate(0deg) translateX(85px) rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg) translateX(85px) rotate(-360deg);
+    }
+  }
+}
